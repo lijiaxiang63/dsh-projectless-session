@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 - 2026-12-20
+
+- Target DSH 0.3.0-rc.4 and React 19. Use the Menu anchorRef API and client module exports.
+- Build with Node 24.22.3. Release fork assets on GitHub only.
+
 ## 0.7.0 - 2026-10-23
 
 - Test against DeepSeek Harness `0.2.1-rc.2` while keeping runtime support for

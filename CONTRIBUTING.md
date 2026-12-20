@@ -2,8 +2,8 @@
 
 Requirements:
 
-- Node.js 22.19 or newer
-- DeepSeek Harness 0.1.0-rc.6 for integration checks
+- Node.js ^24.22.3 || >=26.13.1
+- DeepSeek Harness 0.3.0-rc.4 for integration checks
 
 Install and verify:
 

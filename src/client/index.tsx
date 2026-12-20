@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
-import type { RefObject } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
@@ -15,7 +14,7 @@ import type {
   PropsRenderSlots,
   PropsRuntime,
   StoredEntry,
-} from '@deepseek-ai/dsh-client-ui-slots'
+} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { DirectoryFlowOwnerProps, UiWorkspace } from '@deepseek-ai/dsh-client-ui-workspace/client'
 import {
   Button,
@@ -25,7 +24,7 @@ import {
   Menu,
   Modal,
   type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import {
   PROJECTLESS_ENTRY_ID,
   createAbandonClaim,
@@ -47,7 +46,7 @@ const ADD_WORKSPACE = '::add-workspace'
 const DSH_DIRECTORY_FLOW = 'conversation.hero.workspace.directoryFlow'
 const DIRECTORY_FLOW = 'dsh-projectless-session.directoryFlow'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** This picker's own directory-flow hole, mirrored from DSH's hero hole. */
     'dsh-projectless-session.directoryFlow': {
@@ -97,10 +96,7 @@ function ProjectlessWorkspacePicker({
   const [busy, setBusy] = useState(false)
   const [flowOpen, setFlowOpen] = useState(false)
   const [modalError, setModalError] = useState<string | null>(null)
-  const getAnchorRect = useCallback(
-    () => (anchorRef as RefObject<HTMLElement | null> | undefined)?.current?.getBoundingClientRect() ?? null,
-    [anchorRef],
-  )
+  const absentAnchor = useRef<HTMLElement | null>(null)
 
   const selection = resolvePickerSelection(
     workspaceState.items,
@@ -192,7 +188,7 @@ function ProjectlessWorkspacePicker({
         onClose={onClose}
         side="bottom"
         portal
-        getAnchorRect={getAnchorRect}
+        anchorRef={anchorRef ?? absentAnchor}
       />
       {renderSlot(DIRECTORY_FLOW, directoryFlowOwner)}
       <Modal
@@ -231,7 +227,7 @@ function installStyles(): () => void {
 type LooseRegister = (options: Record<string, unknown>, component: unknown) => () => void
 
 /**
- * DSH 0.2 lets exactly one entry declare a hole and render only holes it
+ * DSH lets exactly one entry declare a hole and render only holes it
  * declared, and the built-in picker already declares the hero directory-flow
  * hole. Re-register whatever occupies that hole (the native chooser or the
  * in-app browser) into this picker's own hole so "Add workspace…" keeps the

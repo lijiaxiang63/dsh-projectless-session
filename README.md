@@ -1,7 +1,7 @@
 # dsh-projectless-session
 
-[![GitHub Release](https://img.shields.io/github/v/release/jarvisluk/dsh-projectless-session)](https://github.com/jarvisluk/dsh-projectless-session/releases/latest)
-[![npm version](https://img.shields.io/npm/v/dsh-projectless-session)](https://www.npmjs.com/package/dsh-projectless-session)
+[![GitHub Release](https://img.shields.io/github/v/release/lijiaxiang63/dsh-projectless-session)](https://github.com/lijiaxiang63/dsh-projectless-session/releases/latest)
+Maintained fork of [jarvisluk/dsh-projectless-session](https://github.com/jarvisluk/dsh-projectless-session).
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **DeepSeek Harness (`dsh`) plugin** for starting a **session without workspace** — every projectless session gets an isolated, **date-organized scratch directory** with no pre-existing Git repository or workspace required.
@@ -27,7 +27,7 @@ complete English and Simplified Chinese dictionaries.
 
 ### How Projectless Sessions Work
 
-DSH `0.2.x` disables its native blank-session composer when a Session has
+DSH `0.3.0-rc.4` disables its native blank-session composer when a Session has
 no registered Workspace. To retain the complete native composer—including
 agent preset, commands and attachments, access mode, model selection, and the
 send button—the plugin uses this lifecycle:
@@ -54,26 +54,22 @@ Finder metadata such as `.DS_Store` does not keep the directory.
 
 ### Compatibility & Requirements
 
-- DeepSeek Harness `0.2.0-rc.2` through `0.2.x` (tested with `0.2.1-rc.2`)
-- Node.js `22.19` or later
+- DeepSeek Harness `^0.3.0-rc.4`
+- Node.js `^24.22.3 || >=26.13.1`
 - Local Web/Desktop profile
 
 ### Install the dsh Plugin
 
-From npm (recommended):
+On Desktop, use Plugins → Add plugin to select the built checkout. Remove the upstream bundle first if installed. Both use the same package name.
+
+For Web, after pushing the fork changes, run
 
 ```bash
-dsh plugin --profile web add dsh-projectless-session
-```
-
-From GitHub source:
-
-```bash
-dsh plugin --profile web add github:jarvisluk/dsh-projectless-session
+dsh plugin --profile web add github:lijiaxiang63/dsh-projectless-session
 ```
 
 Offline, from the prebuilt tarball on the
-[latest GitHub Release](https://github.com/jarvisluk/dsh-projectless-session/releases/latest)
+[latest GitHub Release](https://github.com/lijiaxiang63/dsh-projectless-session/releases/latest)
 — download the asset, then install that local file:
 
 ```bash
@@ -86,7 +82,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-projectless-session.tgz
 > `nodeLinker: hoisted`) caches it by URL. On a cache hit pnpm writes the
 > resolution with no `integrity` field, aborts with
 > `ERR_PNPM_MISSING_TARBALL_INTEGRITY`, and can even resolve a stale version.
-> The npm package, the `github:` shortcut, and a downloaded local file all pin
+> The `github:` shortcut and a downloaded local file both pin
 > an immutable artifact instead.
 
 Restart a running `dsh web` process after installation. To uninstall:
@@ -157,7 +153,7 @@ Workspaces, and rollback when Session creation fails.
 
 ### 无工作区会话工作方式
 
-在 DSH `0.2.x` 中，没有已注册 Workspace 的空白 Session 会禁用原生
+在 DSH `0.3.0-rc.4` 中，没有已注册 Workspace 的空白 Session 会禁用原生
 编辑器。为了完整保留 Agent 预设、命令与附件、访问模式、模型选择和发送
 按钮，插件采用以下生命周期：
 
@@ -179,26 +175,22 @@ Workspaces, and rollback when Session creation fails.
 
 ### 兼容性与运行要求
 
-- DeepSeek Harness `0.2.0-rc.2` 至 `0.2.x`（已用 `0.2.1-rc.2` 验证）
-- Node.js `22.19` 或更高版本
+- DeepSeek Harness `^0.3.0-rc.4`
+- Node.js `^24.22.3 || >=26.13.1`
 - 本机 Web/Desktop profile
 
 ### 安装 DeepSeek Harness (dsh) 插件
 
-从 npm 安装（推荐）：
+Desktop 在「插件 → 添加插件」中选择已构建的本地仓库目录。若已安装原版，请先移除同名插件。
+
+推送修改到个人仓库后，Web 版可运行以下命令。
 
 ```bash
-dsh plugin --profile web add dsh-projectless-session
-```
-
-从 GitHub 源码安装：
-
-```bash
-dsh plugin --profile web add github:jarvisluk/dsh-projectless-session
+dsh plugin --profile web add github:lijiaxiang63/dsh-projectless-session
 ```
 
 离线安装：从
-[最新 GitHub Release](https://github.com/jarvisluk/dsh-projectless-session/releases/latest)
+[最新 GitHub Release](https://github.com/lijiaxiang63/dsh-projectless-session/releases/latest)
 下载预构建压缩包到本地后再安装：
 
 ```bash
@@ -210,7 +202,7 @@ dsh plugin --profile web add /下载目录/dsh-projectless-session.tgz
 > 这个地址是可变的，而 pnpm 11（DSH Desktop profile 使用
 > `nodeLinker: hoisted`）按 URL 缓存它：命中缓存时写出的解析结果没有
 > `integrity` 字段，安装会以 `ERR_PNPM_MISSING_TARBALL_INTEGRITY` 失败，甚至
-> 可能解析到过期版本。npm 包、`github:` 简写和下载到本地的文件都指向不可变
+> 可能解析到过期版本。`github:` 简写和下载到本地的文件都指向不可变
 > 产物，请使用其中之一。
 
 安装后重启正在运行的 `dsh web`。卸载：
